@@ -6,27 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import java.io.IOException;
 import java.util.Optional;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class MainTest {
-  private static class Captor<T> implements Consumer<T>, Supplier<Optional<T>> {
-    private Optional<T> value;
-
-    @Override
-    public void accept(T t) {
-      value = Optional.ofNullable(t);
-    }
-
-    @Override
-    public Optional<T> get() {
-      return value;
-    }
-  }
-
   Captor<String> captor;
 
   @BeforeEach

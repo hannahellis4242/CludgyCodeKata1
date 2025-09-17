@@ -9,8 +9,12 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class Main {
+
+  private static Consumer<String> printOutputConsumer = Main::printOutput;
+
   public static void main(String[] args) throws IOException, InterruptedException {
     Integer index = null;
     Boolean excludeCompleted = false;
@@ -80,7 +84,14 @@ public class Main {
       }
       out += newLine + "\n";
     }
+    printOutputConsumer.accept(out);
+  }
 
+  public static void printOutput(String out) {
     System.out.println(out);
+  }
+
+  public static void setOutputConsumer(Consumer<String> value) {
+    printOutputConsumer = value;
   }
 }

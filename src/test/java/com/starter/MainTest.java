@@ -4,6 +4,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import java.io.IOException;
 import java.util.Optional;
 import org.junit.jupiter.api.AfterEach;
@@ -12,16 +13,19 @@ import org.junit.jupiter.api.Test;
 
 public class MainTest {
   Captor<String> captor;
+  private static final Snapshot snapshot = new SnapshotFile("MainTest");
+  private static final DataCaptor dataPort = new DataCaptor(new ApiDataCore(), snapshot);
 
   @BeforeEach
   void setup() {
     captor = new Captor<>();
     Main.setOutputConsumer(captor);
+    Main.setDataPort(dataPort);
   }
 
   @AfterEach
-  void teardown() {
-    Main.setOutputConsumer(Main::printOutput);
+  void teardown() throws JsonProcessingException {
+    Main.setOutputConsumer((out) -> System.out.println());
   }
 
   @Test

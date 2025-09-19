@@ -1,6 +1,6 @@
 package com.starter;
 
-public interface Snapshot {
+public interface SnapshotOld {
   void write(String name, String snapshot);
 
   String read(String name);

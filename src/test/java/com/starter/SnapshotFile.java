@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-public class SnapshotFile implements Snapshot {
+public class SnapshotFile implements SnapshotOld {
   private boolean refresh;
   private Map<String, String> cache;
   private File file;

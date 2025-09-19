@@ -4,9 +4,9 @@ import java.io.IOException;
 
 public class DataCaptor implements DataPort {
   private DataPort delegate;
-  private Snapshot snapshot;
+  private SnapshotOld snapshot;
 
-  public DataCaptor(DataPort delegate, Snapshot snapshot) {
+  public DataCaptor(DataPort delegate, SnapshotOld snapshot) {
     this.delegate = delegate;
     this.snapshot = snapshot;
   }

@@ -19,15 +19,13 @@ import org.junit.jupiter.api.Test;
 public class MainTest {
   private static final String testName = "MainTest";
   Captor<String> captor;
-  DataCaptor captorPort;
   DataPort port = mock(DataPort.class);
 
   @BeforeEach
   void setup() {
     captor = new Captor<>();
-    captorPort = new DataCaptor(new ApiDataCore());
     Main.setOutputConsumer(captor);
-    Main.setDataPort(captorPort);
+    Main.setDataPort(port);
     reset(port);
   }
 
@@ -35,12 +33,10 @@ public class MainTest {
   void teardown() throws JsonProcessingException {
     Main.setOutputConsumer((out) -> System.out.println());
     Main.setDataPort(new ApiDataCore());
-    System.out.println(captorPort.dump());
   }
 
   @Test
   void itRuns() throws IOException, InterruptedException {
-    Main.setDataPort(port);
     String[] input = {};
     when(port.read(anyString()))
         .thenReturn(
@@ -1284,7 +1280,6 @@ public class MainTest {
 
   @Test
   void itRunsAgain() throws IOException, InterruptedException {
-    Main.setDataPort(port);
     String[] input = {"1"};
     when(port.read(anyString()))
         .thenReturn(
@@ -1302,7 +1297,6 @@ public class MainTest {
 
   @Test
   void itRunsAgainAgain() throws IOException, InterruptedException {
-    Main.setDataPort(port);
     String[] input = {"2", "true"};
     when(port.read(anyString()))
         .thenReturn(

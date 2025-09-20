@@ -1315,6 +1315,6 @@ public class MainTest {
     assertDoesNotThrow(() -> Main.main(input));
     assertThat(captor.get().isPresent(), is(true));
     assertThat(captor.get().get(), is(snapshot(testName, "itRunsAgainAgain")));
-    verify(port.read("https://jsonplaceholder.typicode.com/todos/2"));
+    verify(port).read("https://jsonplaceholder.typicode.com/todos/2");
   }
 }
